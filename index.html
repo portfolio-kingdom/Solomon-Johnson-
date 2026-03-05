@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abimbola Oyeyemi Portfolio</title>
+    <!-- <title>Portfolio |Educator|Graphics Designer|Web designer|Video Editor</title> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        /* Project card image styles */
+        
+        .project-media-wrapper {
+            position: relative;
+            height: 12rem;
+            overflow: hidden;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+        
+        .project-media-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+            display: block;
+        }
+        
+        .card-hover:hover .project-media-wrapper img {
+            transform: scale(1.06);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0.75rem 1rem;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 100%);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+        
+        .project-badge {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+        }
+        /* Dark mode overrides (toggled via `body.dark`) */
+        
+         :root {
+            --transition-fast: 0.22s;
+        }
+        
+        body {
+            transition: background-color var(--transition-fast) ease, color var(--transition-fast) ease;
+        }
+        
+        body.dark {
+            background: #0b1220 !important;
+            color: #e6eef8 !important;
+        }
+        
+        body.dark .hero-gradient {
+            background: linear-gradient(135deg, #0f1724 0%, #1f2a44 60%, #3b3256 100%);
+        }
+        
+        body.dark .bg-white {
+            background: #0b1220 !important;
+            color: #e6eef8 !important;
+        }
+        
+        body.dark .bg-gray-50 {
+            background: #071026 !important;
+        }
+        
+        body.dark .text-gray-500,
+        body.dark .text-gray-600,
+        body.dark .text-gray-400 {
+            color: #94a3b8 !important;
+        }
+        
+        body.dark .text-gray-800 {
+            color: #e6eef8 !important;
+        }
+        
+        body.dark .border-gray-300 {
+            border-color: rgba(255, 255, 255, 0.06) !important;
+        }
+        
+        body.dark .shadow-sm {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+        }
+        
+        body.dark .nav-link {
+            color: #cbd5e1 !important;
+        }
+        /* Theme toggle button */
+        
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: inherit;
+        }
+        
+        .theme-toggle i {
+            font-size: 1.125rem;
+        }
+        /* Floating WhatsApp button */
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+            z-index: 60;
+            cursor: pointer;
+            transform-origin: center;
+            animation: floaty 3.6s ease-in-out infinite;
+            text-decoration: none;
+        }
+        
+        @keyframes floaty {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-8px) scale(1.03);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Portfolio</a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-gray-600 hover:text-gray-900 font-medium">About</a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Skills</a>
+                    <a href="#projects" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Projects</a>
+                    <a href="#certificates" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Achievements & Certificates</a>
+                    <a href="#contact" class="nav-link text-gray-600 hover:text-gray-900 font-medium">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden text-gray-600 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Theme toggle -->
+                <button id="themeToggle" class="theme-toggle ml-4 hidden md:inline-flex items-center justify-center" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-4">
+                <a href="" id="themeToggle"></a>
+                <button class="theme-toggle ml-4 hidden md:inline-flex items-center justify-center" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a class="block text-gray-600 hover:text-gray-900 theme-toggle ml-4  md:inline-flex">theme</a>
+                <a href="#home" class="block text-gray-600 hover:text-gray-900 font-medium">Home</a>
+                <a href="#about" class="block text-gray-600 hover:text-gray-900 font-medium">About</a>
+                <a href="#skills" class="block text-gray-600 hover:text-gray-900 font-medium">Skills</a>
+                <a href="#projects" class="block text-gray-600 hover:text-gray-900 font-medium">Projects</a>
+                <a href="#certificates" class="block text-gray-600 hover:text-gray-900 font-medium">Achievements & Certificates</a>
+                <a href="#contact" class="block text-gray-600 hover:text-gray-900 font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center hero-gradient text-white pt-16">
+        <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+            <div class="fade-in">
+                <p class="text-lg md:text-xl mb-4 opacity-90">Hello, I'm</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">Abimbola Oyeyemi</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90"> Educator,Web desinger, graphics designer,video editor.</p>
+                <p class="text-lg max-w-2xl mx-auto mb-10 opacity-80">
+                    I help schools grow, brands shine with creative graphics, web design and video editing skills. </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="px-8 py-4 bg-white text-purple-600 font-semibold rounded-full hover:bg-gray-100 transition-all duration-300 shadow-lg">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-purple-600 transition-all duration-300">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+            <div class="mt-16 animate-bounce">
+                <a href="#about" class="text-white/70 hover:text-white">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-4xl font-bold text-center mb-4">About <span class="gradient-text">Me</span></h2>
+                <p class="text-gray-500 text-center mb-12 max-w-2xl mx-auto">Get to know me better</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="w-full h-96 border-4 border-purple-300 rounded-2xl overflow-hidden">
+                            <img src="Abimbola Oyeyemi.jpg" alt="Abimbola Oyeyemi" class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-4">A passionate educator and designer based in Nigeria</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        With few years of experience in web development and graphics design, I specialize in creating responsive, user-friendly applications that solve real-world problems. My passion lies in transforming complex ideas into elegant, functional digital solutions.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or enjoying a good cup of coffee while reading about the latest industry trends.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">50+</p>
+                            <p class="text-gray-500">Projects Completed</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">30+</p>
+                            <p class="text-gray-500">Happy Clients</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">5+</p>
+                            <p class="text-gray-500">Years Experience</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold gradient-text">10+</p>
+                            <p class="text-gray-500">Awards Won</p>
+                        </div>
+                    </div>
+                    <a id="downloadCv" href="Abimbola%20portfolio%20.pdf" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold rounded-full hover:opacity-90 transition-opacity" aria-label="View CV">
+                        <i class="fas fa-eye"></i> View Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-4xl font-bold text-center mb-4">My <span class="gradient-text">Skills</span></h2>
+                <p class="text-gray-500 text-center mb-12 max-w-2xl mx-auto">Technologies I work with</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in space-y-6">
+                    <h3 class="text-xl font-semibold mb-6">Technical Skills</h3>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">HTML/CSS</span>
+                            <span class="text-purple-600">95%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-500 rounded-full" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">JavaScript</span>
+                            <span class="text-purple-600">90%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-500 rounded-full" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Canva</span>
+                            <span class="text-purple-600">85%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-500 rounded-full" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">CorelDraw</span>
+                            <span class="text-purple-600">80%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-500 rounded-full" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Photoshop</span>
+                            <span class="text-purple-600">75%</span>
+                        </div>
+                        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-gradient-to-r from-purple-600 to-pink-500 rounded-full" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold mb-6">Tools & Technologies</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-sm text-center">
+                            <i class="fab fa-html5 text-4xl text-orange-500 mb-3"></i>
+                            <p class="text-sm font-medium">HTML</p>
+                        </div>
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-sm text-center">
+                            <i class="fab fa-css3 text-4xl text-blue-600 mb-3"></i>
+                            <p class="text-sm font-medium">CSS</p>
+                        </div>
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-sm text-center">
+                            <i class="fab fa-js text-4xl text-yellow-500 mb-3"></i>
+                            <p class="text-sm font-medium">JavaScript</p>
+                        </div>
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-sm text-center">
+                            <i class="fab fa-git-alt text-4xl text-orange-600 mb-3"></i>
+                            <p class="text-sm font-medium">Git</p>
+                        </div>
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-sm text-center">
+                            <i class=><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAKh0lEQVR4nO3YeVSU9R7H8UFzScsMbRM17VpupRWpuCQ4LqCiqIiIoiEoKVqEJiBkc+3eXMLK64aUZlnmgtjikmbXLAYYhsFhNmaBmYHZYJidZBkQPvfMwwzM8uhAWvcfv+d4PIe/Xr/nPPN9z28olAfzYB7MvQ/OdqdY6JMpZnqaj4We092YJ+ihzTf2Uuc1PVyZ39S3nGHsJ2Lw+wsKc3w5zDRfFiuAAnSj/N/H8NsQHwt9t485V+VjocP2r7shDz20+eilLkCfygI8ImWgn7gQ/QVM+HKKMJDFwlMMFp7OZSkH3Sje5fcrZ/DfD6/9/QkfCz3Lx5xrdcCd8b1t+IoCPFLOQD9RIfrzmfAtKcITBL4Yz9CL4XfjJob8wsazV9jW4Rc5mS/8yBr49+DNuSt8LLkGZ7iPmY7u+jz0rM5Hb5UNz2jHP85nYoAzPrcYfr/exNBrbAz7qQTPXeBgxHdcPH+Wqx91mrf8r4OD1cPHnPu5C9xCRzczHQ+R4B8TFuJxHhMD2EV4ooiFpwps+JsYTIIfmc3D6G/5GHuCj5eOCY74Z7F63F+8mtXHx0y/TIrX5aFnVT56KwvQR87Ao2WFHvinC4oxiMCzMfRnNoZdLsFzP3Lw/HkuRp51wn8hwPjPSvHKIeEl/yxWn/v45Enwpg78w8oC9HXH3yzCk0wWns4vxqDfb2Lw9Q78PzzwAtuTx8tZpXj1kBCv/UeEiXtF18bQ+D3v2U/62tjxvWx4RQH6yhh4VFKIx0qZeJzLxEBSfAmG2/A/cPB8Dhcjz/Aw+iQfL34lwLhjpa74j8WYvEeCqR+WZd6b3kxf6YE35qFHTR56aTzxvtyiDnxeMQb9dhND/svGs1dLMPySK36MO/6gEK/tE2HSXjEm75Zg6r/L8Po/y/F6elnkn8NbCgf4mOk6lzVJgnfZ8cVFeLKwDe/ngue040ed5mHMN3y8+KUA446W4uUjQvgfFGICCT4oXYoZKeWGwM2irq9YYs+T7Phe6nw8TBaoYhaBf8aBJ3Z8CYZf5GDE91y8cM4T/4oD/6kIkzLEmLxLgqn/KsN0WhuemiLFrC0yzEmUHeqaXs8Y7Bypu9a1fcez3AJVgufI8McFGP95KV7JFML/gMgFP80FL8OszTIEvy1HSEKFNTReOrQrT3+3M76n1rHj2+r6mKgQ4yUcjBNwSOs67ErHjn8hm4dRp3gY8zUfL3ngxQjIEGPKTgmmfVCG6e+XIyhNCmqyDLPt+LkJFZgfX4kFaxW7OqcHuvlYcpU+dwhUqEIIbkMdvtLX4KROhwsGE4bQ2aR1teFHn+JhrANv2/GHhfDfL8LET8QI+MgTP5PAy9vwG9rwC9cqsChWqYqIQHfvB7DQJ5PWtYyBjRoZLLdvY75E2B4odaMViaUVnnUlC9RhIV5rx0va8YHbyzFjmxQzt8owO0mO4LcqCHyoHb84VonwGBUiVismevV3M9LTnOvqCNSCSiFut7YiRl7uUlfJrQbslKjvUFdBO/7Vwx07PmCPBFM+lOD1HeT4eTb8ukosjFNg8Rolwt9QYdkqFSJXqlO9HuChGvp597o+JWJB0WTFZbPJJVCLiiWobb6NwBtC17qe5GMssePd6mrHT/2wzBX/rgyz35EjZFMF5q2vJPBhLng1lq9UY0WUOtvrAXqp8/nugUp
